@@ -1,5 +1,3 @@
-Instructions for Sites
-
 Last updated 3/23/2021
 
 The following documentation is intended for sites that plan to use the OMOP common data model (v 5.3.1) (CDM) to transmit COVID patient data to CDRN.
@@ -157,7 +155,7 @@ Preparing to run the Python Exporter.
 1. If not already installed, please download and install the latest version of Python (3.0 or higher).
 2. In this GitHub repository, navigate to phenotype_
 3. Review and complete steps to define how "positive" COVID lab results appear in your data. See as [Defining a "Positive" COVID Lab](https://github.com/National-COVID-Cohort-Collaborative/Phenotype_Data_Acquisition/wiki/Defining-a-%22Positive%22-COVID-Lab) for instructions. 
-4. In this GitHub repository, navigate to the ExtractScripts folder and download or copy the extract script with _your_ RDBMS’s name in the filename. This file contains individual SQL statements to extract the desired fields from each of the relevant tables.
+4. In this GitHub repository, navigate to the Extract Scripts (“CDRN_extract_omop_mssqlserver.sql”)
 5. In this GitHub repository, navigate to the Exporters folder and download or copy the PythonExporter. Please review the PythonExporter readme for further instructions.
 
 ### Alternative Approach: SQL Scripts <a name="alternative"></a>
