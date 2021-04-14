@@ -208,7 +208,7 @@ Please attempt to run the SQL scripts "as is", only modifying as described in th
 * All values enclosed in quotes
 * Headers: See [Example](#examples)
 * File names for extracted CDM tables: <cdm table name>.csv
-* File name for zip archive: **_SiteAbbrev_[_any_other_words]_yyyymmdd.zip_**. The string within brackets is optional.  So some examples of valid zip file names are: _SITEABBREV_20210414.zip_ OR _SITEABBREV_test_export_20210414.zip_
+* File name for zip archive: **_SiteAbbrev__[_any_other_words]__yyyymmdd.zip_**. The string within brackets is optional.  So some examples of valid zip file names are: _SITEABBREV_20210414.zip_ OR _SITEABBREV_test_export_20210414.zip_
 * Zip archive structure
   * Folder named "DATAFILES" in root of zip archive
   * Extracted CDM table files in root of DATAFILES folder
