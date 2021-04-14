@@ -194,13 +194,13 @@ Please attempt to run the SQL scripts "as is", only modifying as described in th
     *   The output of each statement is exported to individual pipe-delimited (“|”) CSV files. 
     *   Required file names for each extract file can be found in the "OUTPUT_FILE" tag in the comment above the corresponding SQL statement. For example, the extract file for condition_occurrence should be  CONDITION_OCCURRENCE.csv, and the extract file for the MANIFEST table should be MANIFEST.csv. 
 7. Create directory structure as follows: 
-	*	Name directory as follows: site_[_any_words_here]_yyyymmdd (Ex: TRDW_OMOP_20200504).
+	*	Name directory as follows: site_[_any_words_here]_yyyymmdd (Ex: TRDW_OMOP_20200504). The string within brackets is optional.  So some examples of valid zip file names are: _SITEABBREV_20210414.zip_ OR _SITEABBREV_test_export_20210414.zip_
 	*	Create subdirectory entitled "DATAFILES". 
 8. Run the extract scripts one at a time, dumping the output of each statement into individual pipe-delimited ("|") CSV files, into the appropriate location in the directory. DATA_COUNTS and MANIFEST extracts should be exported to the root level. All other extracted tables should be placed within a subdirectory called "DATAFILES."
 
 	Note: The file "EXTRACT_VALIDATION" _should_ be empty. This means you do not have duplicate primary keys. If it is not empty, this means you have duplicate primary keys that should be investigated.
 	
-9.  Once all extracts are complete, zip up their containing folder. Name the folder with the following convention: site_[_any_words_here]_yyyymmdd.zip (Ex: TRDW_OMOP_20200504.zip).
+9.  Once all extracts are complete, zip up their containing folder. Name the folder with the following convention: site_[_any_words_here]_yyyymmdd.zip (Ex: TRDW_OMOP_20200504.zip). The string within brackets is optional.  So some examples of valid zip file names are: _SITEABBREV_20210414.zip_ OR _SITEABBREV_test_export_20210414.zip_
 10. SFTP the zip file to the destination server. Connection information will be provided by NYGC.
 
 **FORMATTING NOTES:**
@@ -208,7 +208,7 @@ Please attempt to run the SQL scripts "as is", only modifying as described in th
 * All values enclosed in quotes
 * Headers: See [Example](#examples)
 * File names for extracted CDM tables: <cdm table name>.csv
-* File name for zip archive: **_<short site name>_[_any_other_words]_yyyymmdd.zip_**. The string within brackets is optional.  So some examples of valid zip file names are: _SITEABBREV_20210414.zip_ OR _SITEABBREV_test_export_20210414.zip_
+* File name for zip archive: **_SiteAbbrev_[_any_other_words]_yyyymmdd.zip_**. The string within brackets is optional.  So some examples of valid zip file names are: _SITEABBREV_20210414.zip_ OR _SITEABBREV_test_export_20210414.zip_
 * Zip archive structure
   * Folder named "DATAFILES" in root of zip archive
   * Extracted CDM table files in root of DATAFILES folder
