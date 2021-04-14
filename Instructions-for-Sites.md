@@ -1,4 +1,4 @@
-###### Last updated 4/12/2021
+###### Last updated 4/14/2021
 
 The following documentation is intended for sites that plan to use the OMOP common data model (v 5.3.1) (CDM) to transmit COVID patient data to the COVID-19 Genomics Research Network (CGRN).
 
@@ -161,9 +161,9 @@ If you are interested in using the Python Exporter but have questions, please su
 
 Please attempt to run the Python Exporter "as is", only modifying as described in the readme or this documentation. If you experience an error when running the Python Exporter, please submit a GitHub Issue before making any customizations. We will attempt to resolve issues centrally, in order to ensure consistency across sites. 
 
-The Python Exporter will: 
+The Python scripts can:
 1. Run phenotype script including the filtering down to only consented PERSON_IDs.
-2. Run extract script, one at a time. 
+2. Run extract script of CDM domains, one at a time. 
 3. Extract results to individual files using our directory structure, naming conventions, file format.
 4. Zip extract. 
 5. Transmit to CGRN. (Connection information will be provided by CGRN.)
@@ -172,10 +172,7 @@ The Python Exporter will:
 
 Preparing to run the Python Exporter. 
 1. If not already installed, please download and install the latest version of Python (3.0 or higher).
-2. In this GitHub repository, navigate to phenotype_
-3. Review and complete steps to define how "positive" COVID lab results appear in your data. See as [Defining a "Positive" COVID Lab](https://github.com/National-COVID-Cohort-Collaborative/Phenotype_Data_Acquisition/wiki/Defining-a-%22Positive%22-COVID-Lab) for instructions. 
-4. In this GitHub repository, navigate to the Extract Scripts (“CGRN_extract_omop_mssqlserver.sql”)
-5. In this GitHub repository, navigate to the Exporters folder and download or copy the PythonExporter. Please review the PythonExporter readme for further instructions.
+2. In this GitHub repository, navigate to the Site folder (SitesExporter) and follow instructions.
 
 ### Alternative Approach: SQL Scripts <a name="alternative"></a>
 
@@ -183,10 +180,10 @@ Before running the SQL scripts, please closely review the following documentatio
 
 Please attempt to run the SQL scripts "as is", only modifying as described in this documentation. If you experience an error when running the SQL scripts, please submit a GitHub Issue before making any customizations. We will attempt to resolve issues centrally, in order to support consistency across sites. 
 
-1. In this GitHub repository, navigate to the Phenotype Script (“CGRN_phenotype_omop_mssqlserver.sql”).
+1. In this GitHub repository, navigate to the Consented Patient Script ("consented_patients_create_mssql.sql") and Phenotype Script (“phenotype_omop_mssql.sql”).
 2. Review and complete steps to define how "positive" COVID lab results appear in your data. See as [Defining a "Positive" COVID Lab](https://github.com/National-COVID-Cohort-Collaborative/Phenotype_Data_Acquisition/wiki/Defining-a-%22Positive%22-COVID-Lab) for instructions. 
-3. Run the phenotype code in your CDM. 
-4. Back in GitHub, navigate to the Extract Scripts (“CGRN_extract_omop_mssqlserver.sql”)
+3. Run the scripts on your CDM. 
+4. Back in GitHub, navigate to the Extract Scripts (“extract_omop_mssql.sql”)
     *   **Note**: Please do not replace these scripts by just running a “SELECT *” on the relevant tables. Our scripts drop certain fields, transform others, and may update over time.
 5. Before you run the extract script, you will need to make the following adjustments: 
 	* Adjust the SQL for the MANIFEST table to fit your site. (See “The Manifest Table” section below for details.) This includes adding your site name, contact information, CDM information, etc. 
@@ -211,7 +208,7 @@ Please attempt to run the SQL scripts "as is", only modifying as described in th
 * All values enclosed in quotes
 * Headers: See [Example](#examples)
 * File names for extracted CDM tables: <cdm table name>.csv
-* File name for zip archive: <short site name>_omop_<yyyymmdd>
+* File name for zip archive: **_<short site name>_[_any_other_words]_yyyymmdd.zip_**. The string within brackets is optional.  So some examples of valid zip file names are: _SITEABBREV_20210414.zip_ OR _SITEABBREV_test_export_20210414.zip_
 * Zip archive structure
   * Folder named "DATAFILES" in root of zip archive
   * Extracted CDM table files in root of DATAFILES folder
